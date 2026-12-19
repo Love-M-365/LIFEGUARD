@@ -15,7 +15,7 @@ const PolicyAdvisor: React.FC = () => {
   }, [messages]);
 
   const handleSend = async () => {
-    if (!input.trim()) return;
+    if (!input.trim() || loading) return;
     
     const userMsg = input;
     setMessages(prev => [...prev, { role: 'user', content: userMsg }]);
@@ -79,7 +79,7 @@ const PolicyAdvisor: React.FC = () => {
             <input 
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              onKeyPress={(e) => e.key === 'Enter' && handleSend()}
+              onKeyDown={(e) => e.key === 'Enter' && handleSend()}
               placeholder="E.g., Which policy is best for my 5 year old daughter?"
               className="flex-1 px-4 py-3 bg-gray-100 rounded-xl outline-none focus:ring-2 focus:ring-[#003366] transition-all"
             />

@@ -8,6 +8,7 @@ import fs from 'fs';
 import { fileURLToPath } from 'url';
 import { MongoClient, ObjectId } from 'mongodb';
 import { renderLeadPdf, FAMILY_ROWS, FAMILY_COLS } from './pdf.js';
+import { createAdvisor } from './advisor.js';
 
 const {
   MONGODB_URI,
@@ -18,6 +19,8 @@ const {
   AGENT_CODE = '3594',
   PORT = 5000,
   DNS_SERVERS,
+  GEMINI_API_KEY,
+  GEMINI_MODEL = 'gemini-2.5-flash',
 } = process.env;
 
 // Some local DNS proxies (VPNs, Docker, antivirus) refuse the SRV lookups that
@@ -109,18 +112,47 @@ const app = express();
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '50kb' }));
 
-// Tiny per-IP rate limit so the public form can't be flooded.
-const hits = new Map();
-function rateLimit(req, res, next) {
-  const now = Date.now();
-  const list = (hits.get(req.ip) || []).filter((t) => now - t < 60 * 60 * 1000);
-  if (list.length >= 10) return res.status(429).json({ error: 'Too many submissions. Please try again later.' });
-  list.push(now);
-  hits.set(req.ip, list);
-  next();
+// On Render every request arrives through Cloudflare, so req.ip can be a shared
+// Cloudflare address. Cloudflare puts the real visitor's IP in cf-connecting-ip.
+function clientIp(req) {
+  return req.headers['cf-connecting-ip'] || req.ip;
 }
 
-app.post('/api/leads', rateLimit, async (req, res) => {
+// Small per-visitor, per-hour limits so the public endpoints can't be flooded.
+function rateLimit(max, message) {
+  const hits = new Map();
+  setInterval(() => {
+    const cutoff = Date.now() - 60 * 60 * 1000;
+    for (const [ip, list] of hits) if (list[list.length - 1] < cutoff) hits.delete(ip);
+  }, 10 * 60 * 1000).unref();
+
+  return (req, res, next) => {
+    const now = Date.now();
+    const ip = clientIp(req);
+    const list = (hits.get(ip) || []).filter((t) => now - t < 60 * 60 * 1000);
+    if (list.length >= max) return res.status(429).json({ error: message });
+    list.push(now);
+    hits.set(ip, list);
+    next();
+  };
+}
+
+app.get('/api/health', async (req, res) => {
+  try {
+    await client.db(MONGODB_DB).command({ ping: 1 });
+    res.json({ ok: true });
+  } catch {
+    res.status(503).json({ ok: false });
+  }
+});
+
+app.post(
+  '/api/advice',
+  rateLimit(30, 'You have asked a lot of questions. Please call our advisor or try again later.'),
+  createAdvisor({ apiKey: GEMINI_API_KEY, model: GEMINI_MODEL }),
+);
+
+app.post('/api/leads', rateLimit(10, 'Too many submissions. Please try again later.'), async (req, res) => {
   const { lead, errors } = clean(req.body || {});
   if (Object.keys(errors).length) return res.status(400).json({ error: 'Please fix the highlighted fields.', fields: errors });
 
@@ -194,7 +226,14 @@ app.patch('/api/admin/leads/:id', requireAdmin, async (req, res) => {
 // In production the same server also serves the built site.
 const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 if (fs.existsSync(dist)) {
-  app.use(express.static(dist));
+  app.use(
+    express.static(dist, {
+      // Vite puts a content hash in every file name under /assets, so they can be cached for a year.
+      setHeaders(res, file) {
+        if (file.includes(`${path.sep}assets${path.sep}`)) res.set('Cache-Control', 'public, max-age=31536000, immutable');
+      },
+    }),
+  );
   app.get(/^(?!\/api).*/, (req, res) => res.sendFile(path.join(dist, 'index.html')));
 }
 
