@@ -31,8 +31,8 @@ const Navbar: React.FC<NavbarProps> = ({onBookClick}) => {
               Our Team
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#D4AF37] group-hover:w-full transition-all"></span>
             </a>
-            <a href="#gallery" className="hover:text-[#002147] transition-colors relative group">
-              Gallery
+            <a href="#updates" className="hover:text-[#002147] transition-colors relative group">
+              Latest Offers
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#D4AF37] group-hover:w-full transition-all"></span>
             </a>
             <a href="#calculator" className="hover:text-[#002147] transition-colors relative group">

@@ -15,6 +15,7 @@ import DiwaliOffer from './components/DiwaliOffer';
 import FreeInsuranceCTA from './components/FreeInsuranceCTA';
 import LeadFormModal from './components/LeadFormModal';
 import Reveal from './components/Reveal';
+import PosterNews from './components/PosterNews';
 import { POLICIES } from './constants';
 import { Policy } from './types';
 
@@ -22,6 +23,7 @@ const App: React.FC = () => {
   const [selectedPolicy, setSelectedPolicy] = useState<Policy | null>(null);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [isLeadFormOpen, setIsLeadFormOpen] = useState(false);
+  const [isPosterOpen, setIsPosterOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
   const categories = [
@@ -66,6 +68,7 @@ const App: React.FC = () => {
 
       <main>
         <Hero onBookClick={openBooking} onFreePlanClick={openLeadForm} />
+        <PosterNews onEnquire={openLeadForm} onLightboxChange={setIsPosterOpen} />
         <DiwaliOffer onClaim={openLeadForm} />
 
         {/* Policies Section */}
@@ -160,7 +163,7 @@ const App: React.FC = () => {
 
       <FreeInsuranceCTA
         onOpen={openLeadForm}
-        suppressed={!!selectedPolicy || isBookingOpen || isLeadFormOpen}
+        suppressed={!!selectedPolicy || isBookingOpen || isLeadFormOpen || isPosterOpen}
       />
 
       <Footer />

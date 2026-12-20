@@ -33,6 +33,7 @@ main { overflow-x: clip; }
 .animate-glow-ring { animation: glow-ring 1.8s ease-out infinite; }
 .animate-wiggle { animation: wiggle 3.5s ease-in-out infinite; }
 .animate-marquee { animation: marquee 28s linear infinite; }
+.animate-ticker { animation: marquee 70s linear infinite; }
 .animate-gradient { background-size: 200% 200%; animation: gradient-pan 6s ease infinite; }
 
 .text-shimmer {
