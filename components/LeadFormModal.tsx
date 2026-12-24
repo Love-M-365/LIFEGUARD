@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { SEASON } from '../season';
 
 interface LeadFormModalProps {
   onClose: () => void;
@@ -179,7 +180,7 @@ const LeadFormModal: React.FC<LeadFormModalProps> = ({ onClose }) => {
           <p className="text-gray-600 mb-2 leading-relaxed">
             Your details are saved securely. Our advisor will call you on <strong>{f.mobile}</strong> with your free personalised plan.
           </p>
-          <p className="text-sm text-[#c2410c] font-semibold mb-8">🪔 You're eligible for our Diwali gift worth up to ₹5,000 on your new policy.</p>
+          {SEASON && <p className="text-sm text-[#b3122a] font-semibold mb-8">{SEASON.emoji} You're eligible for our {SEASON.name} gift worth up to ₹5,000 on your new policy.</p>}
           <button onClick={onClose} className="bg-[#002147] text-white px-8 py-3.5 rounded-full font-bold hover:bg-[#D4AF37] hover:text-[#002147] transition-colors">
             Back to site
           </button>
@@ -201,7 +202,7 @@ const LeadFormModal: React.FC<LeadFormModalProps> = ({ onClose }) => {
           <button onClick={onClose} className="absolute top-5 right-5 w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition-all" aria-label="Close">
             <i className="fa-solid fa-xmark" />
           </button>
-          <span className="text-[#FFD56B] font-bold text-[11px] uppercase tracking-[0.3em] mb-2 block">🪔 Free Plan + Diwali Gift</span>
+          <span className="text-[#FFD56B] font-bold text-[11px] uppercase tracking-[0.3em] mb-2 block">{SEASON ? `${SEASON.emoji} Free Plan + ${SEASON.name} Gift` : 'Free Plan'}</span>
           <h2 className="text-2xl sm:text-3xl font-display font-bold pr-10">Get Your Free Insurance Plan</h2>
 
           {/* Stepper */}

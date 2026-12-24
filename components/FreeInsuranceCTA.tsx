@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { SEASON } from '../season';
 
 interface FreeInsuranceCTAProps {
   onOpen: () => void;
@@ -51,7 +52,7 @@ const FreeInsuranceCTA: React.FC<FreeInsuranceCTAProps> = ({ onOpen, suppressed 
       {popup && !suppressed && (
         <div className="fixed inset-0 z-[120] flex items-end sm:items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in" onClick={() => setPopup(false)}>
           <div
-            className="relative w-full max-w-md rounded-[32px] overflow-hidden shadow-2xl animate-pop-in bg-gradient-to-br from-[#002147] via-[#0b2f63] to-[#3b0a45]"
+            className="relative w-full max-w-md rounded-[32px] overflow-hidden shadow-2xl animate-pop-in bg-gradient-to-br from-[#002147] via-[#0b4d2c] to-[#7a1020]"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-label="Free insurance offer"
@@ -64,13 +65,13 @@ const FreeInsuranceCTA: React.FC<FreeInsuranceCTAProps> = ({ onOpen, suppressed 
               <div className="w-20 h-20 mx-auto mb-5 rounded-3xl bg-gradient-to-br from-[#FFD56B] to-[#D4AF37] flex items-center justify-center text-4xl text-[#2a1200] animate-wiggle shadow-xl shadow-yellow-500/30">
                 <i className="fa-solid fa-gift" />
               </div>
-              <p className="text-[#FFD56B] text-[11px] font-black uppercase tracking-[0.3em] mb-3">🪔 Diwali Special Offer</p>
+              <p className="text-[#FFD56B] text-[11px] font-black uppercase tracking-[0.3em] mb-3">{SEASON ? `${SEASON.emoji} ${SEASON.name} Special` : 'Free Expert Advice'}</p>
               <h3 className="text-3xl font-display font-bold leading-tight mb-3">
                 Get Your <span className="text-shimmer">FREE</span> Insurance Plan
               </h3>
               <p className="text-blue-100/80 text-sm mb-6">
                 Share a few details and get a personalised LIC plan from an expert, free of cost.
-                New policy holders also get <strong className="text-[#FFD56B]">Diwali gifts worth up to ₹5,000</strong>.
+                {SEASON && <>{' '}New policy holders also get <strong className="text-[#FFD56B]">{SEASON.name} gifts worth up to ₹5,000</strong>*.</>}
               </p>
               <button
                 onClick={open}
@@ -89,10 +90,10 @@ const FreeInsuranceCTA: React.FC<FreeInsuranceCTAProps> = ({ onOpen, suppressed 
       {floating && !suppressed && (
         <button
           onClick={open}
-          className="fixed z-[90] bottom-5 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-6 sm:bottom-6 animate-sheet"
+          className="fixed z-[90] bottom-5 inset-x-0 mx-auto w-max sm:mx-0 sm:left-auto sm:right-6 sm:bottom-6 animate-sheet"
           aria-label="Get free insurance plan"
         >
-          <span className="btn-shine animate-glow-ring flex items-center gap-3 bg-gradient-to-r from-[#c2410c] via-[#e8590c] to-[#D4AF37] animate-gradient text-white pl-4 pr-6 py-3.5 rounded-full shadow-2xl shadow-orange-900/40 font-bold text-sm whitespace-nowrap hover:scale-105 transition-transform">
+          <span className="btn-shine animate-glow-ring flex items-center gap-3 bg-gradient-to-r from-[#b3122a] via-[#d62839] to-[#0f7a45] animate-gradient text-white pl-4 pr-6 py-3.5 rounded-full shadow-2xl shadow-red-900/40 font-bold text-sm whitespace-nowrap hover:scale-105 transition-transform">
             <span className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center animate-wiggle">
               <i className="fa-solid fa-gift" />
             </span>

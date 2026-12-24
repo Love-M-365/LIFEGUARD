@@ -40,14 +40,14 @@ const Footer: React.FC = () => {
                 <i className="fa-solid fa-location-dot mt-1 text-yellow-500"></i>
                 <p>11D Branch ,Jeevan Pragati Building, Laxmi Nagar ,Delhi-110092</p>
               </div>
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-x-3">
                 <i className="fa-solid fa-phone text-yellow-500"></i>
                 <p>+91 9540598999</p>
                 <p>+91 8595633810</p>
               </div>
               <div className="flex gap-3">
                 <i className="fa-solid fa-envelope text-yellow-500"></i>
-                <p>sanjeevca121@gmail.com</p>
+                <p className="min-w-0 break-all">sanjeevca121@gmail.com</p>
               </div>
             </div>
           </div>

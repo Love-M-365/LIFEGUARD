@@ -2,6 +2,8 @@
 import React from 'react';
 import home from '../assets/home.jpeg';
 import papa from '../assets/papa.jpeg';
+import { SEASON } from '../season';
+import { Sleigh, SnowDrift, StringLights } from './FestiveDecor';
 interface HeroProps {
   onBookClick: () => void;
   onFreePlanClick: () => void;
@@ -14,6 +16,7 @@ const Hero: React.FC<HeroProps> = ({ onBookClick, onFreePlanClick }) => {
       <div className="absolute top-0 right-0 w-[50%] h-full bg-[#001a38] skew-x-[-15deg] translate-x-32 hidden lg:block"></div>
       <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-blue-500 rounded-full opacity-10 blur-[120px]"></div>
       <div className="absolute top-0 right-0 w-full h-full bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 pointer-events-none"></div>
+      {SEASON && <><StringLights /><Sleigh /><SnowDrift className="z-0" /></>}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -52,9 +55,11 @@ const Hero: React.FC<HeroProps> = ({ onBookClick, onFreePlanClick }) => {
                 Book Consultation
               </button>
             </div>
-            <p className="mt-4 text-sm text-[#FFD56B]/90 font-semibold">
-              🪔 Diwali offer: gifts worth up to ₹5,000 for new policy holders*
-            </p>
+            {SEASON && (
+              <p className="mt-4 text-sm text-[#FFD56B]/90 font-semibold">
+                {SEASON.emoji} {SEASON.name} offer: gifts worth up to ₹5,000 for new policy holders*
+              </p>
+            )}
 
             <div className="mt-16 flex flex-wrap items-center gap-10 opacity-60 grayscale hover:grayscale-0 transition-all">
               <div className="flex items-center gap-2">
@@ -98,16 +103,16 @@ const Hero: React.FC<HeroProps> = ({ onBookClick, onFreePlanClick }) => {
               </div>
             </div>
             
-            {/* Diwali Floater */}
-            <button onClick={onFreePlanClick} className="absolute -bottom-8 -right-4 sm:-right-8 z-20 bg-gradient-to-br from-[#c2410c] to-[#7a1f00] text-white p-5 rounded-2xl shadow-2xl animate-float text-left hover:scale-105 transition-transform">
+            {/* Festive gift floater */}
+            {SEASON && <button onClick={onFreePlanClick} className="absolute -bottom-8 -right-4 sm:-right-8 z-20 bg-gradient-to-br from-[#c81e35] to-[#7a1020] text-white p-5 rounded-2xl shadow-2xl animate-float text-left hover:scale-105 transition-transform">
               <div className="flex items-center gap-3">
-                <span className="text-3xl">🪔</span>
+                <span className="text-3xl">🎁</span>
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-[#FFD56B]">Diwali Gifts</p>
-                  <p className="text-xl font-black leading-tight">Worth ₹5,000</p>
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-[#FFD56B]">{SEASON.name}</p>
+                  <p className="text-xl font-black leading-tight">Gifts up to ₹5,000</p>
                 </div>
               </div>
-            </button>
+            </button>}
 
             {/* Stats Floater */}
             <div className="absolute -top-10 -left-10 bg-white p-6 rounded-2xl shadow-2xl hidden xl:block animate-bounce-slow">

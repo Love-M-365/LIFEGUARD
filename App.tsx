@@ -10,12 +10,14 @@ import VideoSection from './components/VideoSection';
 import Footer from './components/Footer';
 import PolicyModal from './components/PolicyModal';
 import BookingModal from './components/BookingModal';
-import DiwaliBar from './components/DiwaliBar';
-import DiwaliOffer from './components/DiwaliOffer';
+import SeasonBar from './components/SeasonBar';
+import SeasonOffer from './components/SeasonOffer';
 import FreeInsuranceCTA from './components/FreeInsuranceCTA';
 import LeadFormModal from './components/LeadFormModal';
 import Reveal from './components/Reveal';
 import PosterNews from './components/PosterNews';
+import Snowfall from './components/Snowfall';
+import { SEASON } from './season';
 import { POLICIES } from './constants';
 import { Policy } from './types';
 
@@ -63,13 +65,14 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen selection:bg-[#D4AF37] selection:text-[#002147]">
-      <DiwaliBar onClaim={openLeadForm} />
+      {SEASON && <Snowfall />}
+      <SeasonBar onClaim={openLeadForm} />
       <Navbar onBookClick={openBooking} />
 
       <main>
         <Hero onBookClick={openBooking} onFreePlanClick={openLeadForm} />
         <PosterNews onEnquire={openLeadForm} onLightboxChange={setIsPosterOpen} />
-        <DiwaliOffer onClaim={openLeadForm} />
+        <SeasonOffer onClaim={openLeadForm} />
 
         {/* Policies Section */}
         <section id="policies" className="py-20 sm:py-24 bg-slate-50 relative overflow-hidden">

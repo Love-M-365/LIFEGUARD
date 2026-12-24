@@ -1,14 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import Reveal from './Reveal';
-
-// Lakshmi Puja 2026. Update each year.
-const DIWALI = new Date('2026-11-08T18:00:00+05:30');
+import { ChristmasTree, Fireworks, SnowDrift, StringLights } from './FestiveDecor';
+import { NEW_YEAR, SEASON } from '../season';
 
 const GIFTS = [
-  { icon: 'fa-coins', title: 'Pure Silver Coin', desc: 'Lakshmi-Ganesh 999 silver coin' },
+  { icon: 'fa-coins', title: 'Pure Silver Coin', desc: '999 purity silver coin' },
   { icon: 'fa-gift', title: 'Dry-Fruit Hamper', desc: 'Premium festive hamper for the family' },
   { icon: 'fa-clock', title: 'Smart Watch', desc: 'Fitness & health tracking' },
-  { icon: 'fa-utensils', title: 'Designer Dinner Set', desc: 'Elegant set for festive dinners' },
+  { icon: 'fa-utensils', title: 'Designer Dinner Set', desc: 'Elegant set for family dinners' },
 ];
 
 function useCountdown(target: Date) {
@@ -29,24 +28,18 @@ function useCountdown(target: Date) {
   };
 }
 
-const Diya: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <div className={`relative w-14 h-14 ${className}`} aria-hidden>
-    <div className="absolute left-1/2 -translate-x-1/2 top-0 w-3 h-6 rounded-[50%_50%_50%_50%/60%_60%_40%_40%] bg-gradient-to-t from-orange-500 via-yellow-300 to-yellow-100 animate-flicker shadow-[0_0_24px_8px_rgba(255,190,60,.55)]" />
-    <div className="absolute bottom-0 left-0 right-0 h-7 rounded-b-full bg-gradient-to-b from-[#e25822] to-[#8b2500] border-t-4 border-[#ffb347]" />
-  </div>
-);
-
-interface DiwaliOfferProps {
+interface SeasonOfferProps {
   onClaim: () => void;
 }
 
-const DiwaliOffer: React.FC<DiwaliOfferProps> = ({ onClaim }) => {
-  const { done, parts } = useCountdown(DIWALI);
+const SeasonOffer: React.FC<SeasonOfferProps> = ({ onClaim }) => {
+  const { done, parts } = useCountdown(NEW_YEAR);
+  if (!SEASON) return null;
 
   return (
-    <section id="diwali-offer" className="relative py-20 sm:py-28 overflow-hidden bg-[#1a0b2e]">
+    <section id="festive-offer" className="relative pt-20 sm:pt-24 pb-28 sm:pb-36 overflow-hidden bg-gradient-to-b from-[#06301c] via-[#0a3d25] to-[#4a0d17]">
       {/* glowing backdrop */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,153,51,.25),transparent_60%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,213,107,.18),transparent_60%)]" />
       <div className="absolute -bottom-40 -left-40 w-[30rem] h-[30rem] bg-[#D4AF37]/20 rounded-full blur-[120px]" />
       {Array.from({ length: 24 }).map((_, i) => (
         <span
@@ -60,28 +53,31 @@ const DiwaliOffer: React.FC<DiwaliOfferProps> = ({ onClaim }) => {
         />
       ))}
 
+      <Fireworks />
+      <StringLights />
+
       <div className="relative max-w-7xl mx-auto px-4">
         <Reveal className="text-center max-w-3xl mx-auto">
-          <div className="flex justify-center gap-6 mb-6">
-            <Diya className="animate-float" />
-            <Diya className="animate-float [animation-delay:1s] scale-110" />
-            <Diya className="animate-float [animation-delay:2s]" />
-          </div>
+          <ChristmasTree className="w-40 sm:w-52 mx-auto mb-6 drop-shadow-[0_0_30px_rgba(255,213,107,.35)]" />
           <span className="inline-block bg-white/10 border border-white/20 text-[#FFD56B] text-[11px] font-black uppercase tracking-[0.3em] px-5 py-2 rounded-full mb-6">
-            Diwali Season Special
+            {SEASON.emoji} {SEASON.greeting}
           </span>
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold text-white leading-tight mb-6">
-            Light up your family's future,{' '}
+            Start the new year protected,{' '}
             <span className="text-shimmer">get gifts worth ₹5,000</span>
           </h2>
-          <p className="text-purple-100/80 text-base sm:text-lg">
-            This Diwali, every new policy holder takes home an assured festive gift worth up to{' '}
+          <p className="text-green-50/80 text-base sm:text-lg">
+            This {SEASON.name}, every new policy holder takes home a festive gift worth up to{' '}
             <strong className="text-[#FFD56B]">₹5,000</strong>. Protect your loved ones and celebrate with us.
           </p>
         </Reveal>
 
-        {!done && (
-          <Reveal delay={150} className="flex justify-center gap-3 sm:gap-5 mt-10">
+        {done ? (
+          <p className="text-center mt-10 text-2xl sm:text-3xl font-display font-bold text-[#FFD56B]">🎉 Happy New Year 2027! 🎉</p>
+        ) : (
+          <>
+          <p className="text-center mt-10 text-xs font-bold uppercase tracking-[0.3em] text-white/70">Countdown to 2027</p>
+          <Reveal delay={150} className="flex justify-center gap-3 sm:gap-5 mt-4">
             {parts.map(([label, value]) => (
               <div key={label} className="w-16 sm:w-20 py-3 rounded-2xl bg-white/10 border border-white/15 backdrop-blur text-center">
                 <div className="text-2xl sm:text-3xl font-black text-white tabular-nums">{String(value).padStart(2, '0')}</div>
@@ -89,6 +85,7 @@ const DiwaliOffer: React.FC<DiwaliOfferProps> = ({ onClaim }) => {
               </div>
             ))}
           </Reveal>
+          </>
         )}
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-14">
@@ -99,7 +96,7 @@ const DiwaliOffer: React.FC<DiwaliOfferProps> = ({ onClaim }) => {
                   <i className={`fa-solid ${g.icon}`} />
                 </div>
                 <h3 className="text-white font-bold mb-1">{g.title}</h3>
-                <p className="text-purple-100/60 text-xs sm:text-sm">{g.desc}</p>
+                <p className="text-green-50/60 text-xs sm:text-sm">{g.desc}</p>
               </div>
             </Reveal>
           ))}
@@ -111,16 +108,17 @@ const DiwaliOffer: React.FC<DiwaliOfferProps> = ({ onClaim }) => {
             className="btn-shine animate-glow-ring inline-flex items-center gap-3 bg-gradient-to-r from-[#FFD56B] to-[#D4AF37] text-[#2a1200] px-8 sm:px-10 py-4 sm:py-5 rounded-full font-black text-base sm:text-lg hover:scale-105 active:scale-95 transition-transform"
           >
             <i className="fa-solid fa-gift animate-wiggle" />
-            Claim My Free Plan + Diwali Gift
+            Claim My Free Plan + Gift
           </button>
-          <p className="text-purple-100/40 text-[11px] mt-5 max-w-xl mx-auto">
-            *Gift on new policies issued during the Diwali season. Gift item depends on plan & premium, subject to
+          <p className="text-green-50/40 text-[11px] mt-5 max-w-xl mx-auto">
+            *Gift on new policies issued during the {SEASON.name} season. Gift item depends on plan & premium, subject to
             availability. T&amp;C apply. Insurance is the subject matter of solicitation.
           </p>
         </Reveal>
       </div>
+      <SnowDrift />
     </section>
   );
 };
 
-export default DiwaliOffer;
+export default SeasonOffer;
